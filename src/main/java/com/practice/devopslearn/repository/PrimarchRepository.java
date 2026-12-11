@@ -10,7 +10,7 @@ import java.util.UUID;
 @Repository
 public interface PrimarchRepository extends JpaRepository<Primarch, UUID> {
 
-    List<Primarch> findByIsLoyalTrue();
+    List<Primarch> findByIsLoyalTrueOrderByNameAsc();
 
-    List<Primarch> findByIsLoyalFalse();
+    List<Primarch> findByIsLoyalFalseOrderByNameAsc();
 }
