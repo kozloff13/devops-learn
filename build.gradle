@@ -42,3 +42,10 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// Simple alias for basic local run: ./gradlew run
+tasks.register('run') {
+    group = 'application'
+    description = 'Runs the application locally (same as bootRun).'
+    dependsOn 'bootRun'
+}
