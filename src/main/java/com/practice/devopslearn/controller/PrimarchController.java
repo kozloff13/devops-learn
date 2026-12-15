@@ -16,6 +16,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -107,5 +108,21 @@ public class PrimarchController {
             @Valid @RequestBody PrimarchUpdateRequest request) {
         log.info("PUT /api/v1/primarchs/{} - запрос на редактирование примарха: name={}", id, request.name());
         return primarchService.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Удалить примарха",
+            description = "Удаляет существующего примарха по его уникальному идентификатору")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Примарх удалён", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Примарх не найден", content = @Content)
+    })
+    public void delete(
+            @Parameter(description = "Уникальный идентификатор примарха",
+                    example = "0b5c7a2e-1f4d-4c8a-9e6b-3d1a2f5c7e90")
+            @PathVariable UUID id) {
+        log.info("DELETE /api/v1/primarchs/{} - запрос на удаление примарха", id);
+        primarchService.delete(id);
     }
 }

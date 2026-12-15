@@ -70,6 +70,14 @@ public class PrimarchService {
         return PrimarchResponse.from(updated);
     }
 
+    @Transactional
+    public void delete(UUID id) {
+        log.info("Удаление примарха id={}", id);
+        Primarch primarch = findPrimarch(id);
+        primarchRepository.delete(primarch);
+        log.info("Примарх с id={} удалён", id);
+    }
+
     private Primarch findPrimarch(UUID id) {
         return primarchRepository.findById(id)
                 .orElseThrow(() -> {

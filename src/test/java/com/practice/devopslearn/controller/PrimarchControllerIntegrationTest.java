@@ -156,6 +156,25 @@ class PrimarchControllerIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    // ---------- DELETE /api/v1/primarchs/{id} ----------
+
+    @Test
+    void delete_existingId_returnsNoContentAndRemovesPrimarch() throws Exception {
+        String id = createPrimarch("Test To Delete", true);
+
+        mockMvc.perform(delete(BASE_URL + "/{id}", id))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get(BASE_URL + "/{id}", id))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void delete_unknownId_returnsNotFound() throws Exception {
+        mockMvc.perform(delete(BASE_URL + "/{id}", UUID.randomUUID()))
+                .andExpect(status().isNotFound());
+    }
+
     private String createPrimarch(String name, boolean isLoyal) throws Exception {
         MvcResult result = mockMvc.perform(post(BASE_URL)
                         .contentType(MediaType.APPLICATION_JSON)
