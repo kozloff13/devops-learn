@@ -2,6 +2,8 @@ services:
   postgres:
     image: postgres:18
     container_name: devops-learn-postgres
+    mem_limit: 512m
+    mem_reservation: 256m
     environment:
       POSTGRES_DB: learn
       POSTGRES_USER: admin
@@ -21,6 +23,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: devops-learn-app
+    mem_limit: 1024m
+    mem_reservation: 256m
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/learn
       SPRING_DATASOURCE_USERNAME: admin
