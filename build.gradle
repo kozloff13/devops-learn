@@ -43,6 +43,12 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
+tasks.named('bootJar') {
+    layered {
+        enabled = true
+    }
+}
+
 tasks.named('test') {
     useJUnitPlatform()
 }
