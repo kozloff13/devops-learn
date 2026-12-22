@@ -7,10 +7,12 @@ COPY gradle ./gradle
 RUN chmod +x gradlew
 
 # Download dependencies in a separate layer so they are cached until build files change
-RUN ./gradlew --no-daemon dependencies
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew --no-daemon dependencies --configuration runtimeClasspath || true
 
 COPY src ./src
-RUN ./gradlew --no-daemon clean bootJar -x test
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew --no-daemon clean bootJar
 
 # --- Layer extraction stage ---
 FROM eclipse-temurin:21-jre AS layers
